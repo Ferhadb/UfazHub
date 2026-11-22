@@ -37,7 +37,7 @@ async def directory(
     )
 
 
-@router.get("/people/by-gpa/{gpa_id}")
+@router.get("/people/by-gpa/{gpa_id}", dependencies=[Depends(limit_search)])
 async def person_by_gpa(gpa_id: Annotated[str, Path(max_length=32)], db: DB):
     return {"id": await svc.id_by_gpa(db, gpa_id)}
 

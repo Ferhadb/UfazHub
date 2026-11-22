@@ -56,6 +56,7 @@ async def sign_in(db: AsyncSession, token: str, state: str) -> User:
     email = (c.get("email") or "").strip().lower() or None
 
     user = await db.scalar(select(User).where(User.gpa_id == gpa_id))
+    first_link = user is None  # only a first link may grant the student role
     if user is None:
         if not email:
             raise AppError(
@@ -89,7 +90,9 @@ async def sign_in(db: AsyncSession, token: str, state: str) -> User:
     await db.flush()  # applies server defaults (role) to a new row
     _ensure_not_banned(user)
     user.email_verified_at = user.email_verified_at or datetime.now(UTC)
-    if user.role == Role.user:  # GPA accounts come from the official student lists
+    if (
+        first_link and user.role == Role.user
+    ):  # GPA accounts come from the official student lists
         user.role = Role.verified_ufazian
     return user
 
@@ -99,12 +102,14 @@ async def pull_profile(user: User) -> None:
     if not (settings.GPA_SSO_SECRET and user.gpa_id):
         return
     try:
-        async with httpx.AsyncClient(timeout=4) as client:
+        async with httpx.AsyncClient(timeout=2) as client:
             r = await client.get(
                 f"{settings.GPA_URL.rstrip('/')}/api/sso/hub/profile/{quote(user.gpa_id)}",
                 headers={"X-Hub-Secret": settings.GPA_SSO_SECRET},
             )
         if r.status_code == 200:
             user.gpa_profile = r.json()
+        elif r.status_code == 404:  # blocked or removed on GPA: drop the stale look
+            user.gpa_profile = None
     except (httpx.HTTPError, ValueError):
         pass

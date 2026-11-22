@@ -140,3 +140,17 @@ async def test_profile_look_is_copied_from_gpa(client, monkeypatch):
     assert p["bio"] == "Skill issue" and p["supporter_tier"] == 2
     assert p["cosmetics"] == {"banner": "banner-c-red", "frame": "frame-ring"}
     assert p["socials"]["github"] == "https://github.com/me"
+
+
+async def test_second_sign_in_keeps_an_admin_demotion(client):
+    sub = f"g{uuid.uuid4().hex[:8]}"
+    email = new_email()
+    assert (await go(client, token(sub=sub, email=email))).json()["user"][
+        "role"
+    ] == "verified_ufazian"
+    async with SessionLocal() as db:
+        u = await db.scalar(select(User).where(User.gpa_id == sub))
+        u.role = "user"
+        await db.commit()
+    r = await go(client, token(sub=sub, email=email))
+    assert r.json()["user"]["role"] == "user"

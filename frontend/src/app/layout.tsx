@@ -74,7 +74,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       className={`${piazzolla.variable} ${commissioner.variable} ${jetbrains.variable} ${caveat.variable}`}
     >
       <head>
-        <link rel="stylesheet" href={`${GPA_URL}/cosmetics.css`} />
+        {/* Injected after load so a slow or down GPA never blocks Hub's first paint. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `var l=document.createElement("link");l.rel="stylesheet";l.href=${JSON.stringify(`${GPA_URL}/cosmetics.css`)};document.head.appendChild(l)`,
+          }}
+        />
         <script dangerouslySetInnerHTML={{ __html: noFlash }} />
         <link
           rel="alternate"
