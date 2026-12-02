@@ -1,5 +1,6 @@
 "use client";
 
+import { excerpt } from "@/components/ui/markdown";
 import { useQuery } from "@tanstack/react-query";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
@@ -492,7 +493,7 @@ function FeedCards({ items }: { items: FeedItem[] }) {
               {item.type} · {item.score}
             </span>
             <h3 className="font-display text-step-1 mt-1">{item.title}</h3>
-            <p className="text-muted mt-1 line-clamp-2">{item.description}</p>
+            <p className="text-muted mt-1 line-clamp-2">{excerpt(item.description)}</p>
           </Link>
         </li>
       ))}

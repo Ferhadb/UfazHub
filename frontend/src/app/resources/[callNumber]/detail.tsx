@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/ui/markdown";
 import Link from "next/link";
 import { Comments } from "@/components/comments/comments";
 import { CourseFiling } from "@/components/courses/course-filing";
@@ -97,7 +98,7 @@ export function ResourceDetail({ callNumber }: { callNumber: string }) {
             {r.hidden_reason}
           </Callout>
         )}
-        <p className="text-step-1 mt-6 max-w-prose">{r.description}</p>
+        <Markdown text={r.description} className="text-step-1 mt-6 max-w-prose" />
 
         <h2 className="font-display text-step-2 mt-8">Where to find it</h2>
         <ul className="mt-2 flex flex-col">

@@ -1,5 +1,6 @@
 "use client";
 
+import { excerpt } from "@/components/ui/markdown";
 import type { InfiniteData, UseInfiniteQueryResult } from "@tanstack/react-query";
 import type { ReactNode } from "react";
 import { NameFx } from "@/components/ui/avatar";
@@ -42,7 +43,7 @@ export function ItemCardView({
       href={itemHref(item)}
       tilt={tilt}
     >
-      <p className="line-clamp-3">{item.description}</p>
+      <p className="line-clamp-3">{excerpt(item.description)}</p>
       <p className="mt-3 flex flex-wrap items-center gap-2">
         <Badge tone={item.type}>{item.type}</Badge>
         {item.is_research && <Badge tone="research">research</Badge>}

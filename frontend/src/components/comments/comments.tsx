@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/ui/markdown";
 import Link from "next/link";
 import { useId, useState } from "react";
 import { Avatar, NameFx } from "@/components/ui/avatar";
@@ -88,8 +89,7 @@ function Entry({ c, itemId, canReply }: { c: Comment; itemId: string; canReply: 
           </span>{" "}
           · <time dateTime={c.created_at}>{when(c.created_at)}</time>
         </p>
-        {/* Plain text on purpose: comments are never rendered as HTML. */}
-        <p className="mt-1 break-words whitespace-pre-line">{c.body}</p>
+        <Markdown text={c.body} className="mt-1" />
         <p className="text-step--1 flex gap-1">
           {canReply && !c.parent_id && (
             <Button variant="ghost" aria-expanded={replying} onClick={() => setReplying(!replying)}>

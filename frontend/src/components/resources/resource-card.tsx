@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { excerpt } from "@/components/ui/markdown";
 import { Badge, Stamp } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import type { Resource } from "@/lib/api/content";
@@ -18,7 +19,7 @@ export function ResourceCard({ resource: r, tilt }: { resource: Resource; tilt?:
       tilt={tilt}
       stamp={r.status === "pending_review" ? <Stamp tone="flame">In review</Stamp> : undefined}
     >
-      <p className="line-clamp-3">{r.description}</p>
+      <p className="line-clamp-3">{excerpt(r.description)}</p>
       <p className="mt-3 flex flex-wrap gap-2">
         <Badge tone="resource">{r.resource_type}</Badge>
         <Badge>{r.difficulty}</Badge>

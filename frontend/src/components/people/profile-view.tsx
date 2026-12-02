@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/ui/markdown";
 import Link from "next/link";
 import { CardList, NothingYet } from "@/components/cards/item-card";
 import { Avatar } from "@/components/ui/avatar";
@@ -85,7 +86,7 @@ function Passport({ p, mine }: { p: Profile; mine: boolean }) {
             </Line>
             <Line label="Reputation">{String(p.reputation)}</Line>
           </dl>
-          {p.bio && <p className="mt-4 max-w-prose whitespace-pre-line">{p.bio}</p>}
+          {p.bio && <Markdown text={p.bio} className="mt-4 max-w-prose" />}
           {socials.length > 0 && (
             <ul aria-label="Links" className="mt-3 flex flex-wrap gap-x-4">
               {socials.map(([k, url]) => (

@@ -1,5 +1,6 @@
 "use client";
 
+import { excerpt } from "@/components/ui/markdown";
 import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -45,7 +46,7 @@ export function CoursesView() {
                   <h2 id={`p-${p.slug}`} className="font-display text-step-2">
                     {p.name}
                   </h2>
-                  {p.description && <p className="text-muted">{p.description}</p>}
+                  {p.description && <p className="text-muted">{excerpt(p.description)}</p>}
                 </div>
               </div>
               {p.courses.length === 0 ? (

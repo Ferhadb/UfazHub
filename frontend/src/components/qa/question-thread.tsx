@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/ui/markdown";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -74,7 +75,7 @@ function Sheet({
           {answer.status !== "published" && <Badge tone="flame">Awaiting review</Badge>}
         </p>
         {/* Plain text on purpose: answers are never rendered as HTML. */}
-        <p className="mt-2 break-words whitespace-pre-line">{answer.body}</p>
+        <Markdown text={answer.body} className="mt-2" />
         <p className="text-step--1 text-muted mt-3 flex items-center gap-2">
           <Avatar
             name={answer.author.display_name}
@@ -280,7 +281,7 @@ export function QuestionThread({ callNumber }: { callNumber: string }) {
           <span>{question.topic}</span>
         </p>
         <h1 className="font-display text-step-3 mt-1">{question.title}</h1>
-        <p className="mt-4 break-words whitespace-pre-line">{question.body}</p>
+        <Markdown text={question.body} className="mt-4" />
         {question.linked_resource && (
           <p className="mt-4">
             About{" "}

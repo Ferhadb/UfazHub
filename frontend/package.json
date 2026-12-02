@@ -30,6 +30,7 @@
     "clsx": "^2.1.1",
     "dompurify": "^3.4.18",
     "lucide-react": "^1.77.0",
+    "marked": "^15.0.12",
     "next": "^15.5.29",
     "next-intl": "^4.15.3",
     "openapi-fetch": "^0.17.0",

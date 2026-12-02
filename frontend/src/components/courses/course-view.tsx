@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown } from "@/components/ui/markdown";
 import Link from "next/link";
 import { useState } from "react";
 import { CardList, itemHref, NothingYet } from "@/components/cards/item-card";
@@ -62,7 +63,7 @@ export function CourseView({ slug }: { slug: string }) {
       <h1 className="font-display text-step-4 mt-1">
         {c.name} <Badge tone="resource">{c.level}</Badge>
       </h1>
-      {c.description && <p className="text-muted mt-2 max-w-prose">{c.description}</p>}
+      {c.description && <Markdown text={c.description} className="text-muted mt-2 max-w-prose" />}
       <p className="text-step--1 mt-2 font-mono tabular-nums">
         {c.item_count} filed under this course
       </p>

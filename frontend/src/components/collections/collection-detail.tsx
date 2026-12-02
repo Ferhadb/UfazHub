@@ -1,5 +1,6 @@
 "use client";
 
+import { Markdown, excerpt } from "@/components/ui/markdown";
 import Link from "next/link";
 import { Comments } from "@/components/comments/comments";
 import { CourseFiling } from "@/components/courses/course-filing";
@@ -54,7 +55,7 @@ export function CollectionDetail({ callNumber }: { callNumber: string }) {
       <p className="text-muted mt-2">
         Curated by {c.author.display_name} · {c.items.length} items
       </p>
-      <p className="mt-4">{c.description}</p>
+      <Markdown text={c.description} className="mt-4" />
       <CourseFiling
         itemId={c.id}
         canEdit={Boolean(user && (user.id === c.author.id || user.role === "admin"))}
@@ -79,7 +80,7 @@ export function CollectionDetail({ callNumber }: { callNumber: string }) {
                   {it.item.title}
                 </Link>
               </h2>
-              <p className="text-muted mt-1">{it.item.description}</p>
+              <p className="text-muted mt-1">{excerpt(it.item.description)}</p>
               <Badge tone={it.item.type === "article" ? "article" : "resource"}>
                 {it.item.type}
               </Badge>
