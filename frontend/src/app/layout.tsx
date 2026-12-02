@@ -120,6 +120,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                   >
                     {footer.privacy}
                   </Link>
+                  <Link
+                    href="/credits"
+                    className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"
+                  >
+                    Credits
+                  </Link>
                   <a
                     href="/api/feeds/articles.rss"
                     className="inline-flex min-h-11 items-center underline-offset-4 hover:underline"

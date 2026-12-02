@@ -14,6 +14,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/research",
     "/people",
     "/privacy",
+    "/credits",
   ];
   const [articles, content] = await Promise.all([publicArticleCards(), publicContentPaths()]);
   return [

@@ -50,7 +50,7 @@ export function SiteHeader() {
             UFAZ <span className="text-flame-text">Hub</span>
           </span>
           <span className="text-muted mt-1 hidden font-mono text-[0.625rem] tracking-widest uppercase sm:block">
-            Community knowledge
+            By UFAZ Data Science Club
           </span>
         </Link>
         <nav
